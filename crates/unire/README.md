@@ -10,7 +10,7 @@ Unire is a pure-Rust regex engine with the features the `regex` crate leaves out
 
 ```toml
 [dependencies]
-unire = "0.1.0"
+unire = "0.1.1"
 ```
 
 ```rust
@@ -37,7 +37,7 @@ Early. Supported:
 
 ## Minimum Rust version
 
-Rust 1.85 or newer. Raising it is a minor-version change, noted in the changelog.
+Rust 1.88 or newer.
 
 ## License
 

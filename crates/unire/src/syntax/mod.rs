@@ -302,10 +302,10 @@ impl Parser {
                     self.offset(start),
                 ));
             }
-            if matches!(&node, Node::Repeat(inner)
-                if inner.max == Some(inner.min)
-                    && max == Some(min)
-                    && u64::from(inner.min) * u64::from(min) > u64::from(MAX_REPEAT))
+            if let Node::Repeat(inner) = &node
+                && inner.max == Some(inner.min)
+                && max == Some(min)
+                && u64::from(inner.min) * u64::from(min) > u64::from(MAX_REPEAT)
             {
                 return Err(syntax(
                     "too big number for repeat range",
@@ -1065,11 +1065,14 @@ fn parse_with(
             parser.offset(parser.pos),
         ));
     }
-    let undefined = |&(group, _): &(_, _)| group > parser.groups;
-    if let Some((_, at)) = parser.highest_reference.filter(undefined) {
+    if let Some((group, at)) = parser.highest_reference
+        && group > parser.groups
+    {
         return Err(syntax("invalid backref number/name", parser.offset(at)));
     }
-    if let Some((group, at)) = parser.highest_call.filter(undefined) {
+    if let Some((group, at)) = parser.highest_call
+        && group > parser.groups
+    {
         let message = format!("undefined group <{group}> reference");
         return Err(syntax(message, parser.offset(at)));
     }
