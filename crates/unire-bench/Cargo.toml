@@ -1,0 +1,19 @@
+[package]
+name = "unire-bench"
+description = "Benchmarks Unire against fancy-regex and Oniguruma on TextMate grammar patterns."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+fancy-regex = "0.20"
+onig.workspace = true
+unire = { path = "../unire" }
+serde_json = "1"
